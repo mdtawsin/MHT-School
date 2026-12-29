@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ইকরা মডেল একাডেমি</title><link rel="icon" href="img/logo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans Bengali',system-ui,sans-serif;background:#070d1f;color:#eef2ff}
+a{color:#7db4ff}header{position:sticky;top:0;background:#0a1230f2;backdrop-filter:blur(8px);z-index:9;padding:10px 16px;border-bottom:1px solid #223}
+.brand{display:flex;gap:12px;align-items:center}.brand img{width:52px;height:52px;border-radius:50%;background:#fff}
+.brand h1{font-size:22px;margin:0}.brand p{margin:0;color:#9fb4e8;font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}nav button{background:#13204d;color:#dbe7ff;border:1px solid #2a3f7d;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit}
+nav button.on{background:#2563eb;color:#fff}main{max-width:1100px;margin:auto;padding:18px}
+.card{background:#0d1738;border:1px solid #22356e;border-radius:16px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.opt{cursor:pointer}.opt:hover{border-color:#2563eb}.num{color:#5b8cff;font-weight:700}
+input,select,textarea{width:100%;padding:11px;margin:6px 0 12px;border-radius:10px;border:1px solid #2a3f7d;background:#0a1230;color:#fff;font:inherit}
+.btn{background:#2563eb;color:#fff;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;font:inherit}
+.btn2{background:#13204d;color:#dbe7ff;border:1px solid #2a3f7d;border-radius:999px;padding:9px 16px;cursor:pointer;font:inherit}
+.err{background:#4a1220;color:#ffb4c0;padding:12px;border-radius:10px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #22356e;text-align:left}
+.tphoto{width:100%;height:190px;object-fit:cover;object-position:top;border-radius:12px}
+.big{width:100%;max-height:480px;object-fit:contain;background:#0a1230;border-radius:14px}
+dialog{background:#0d1738;color:#eef2ff;border:1px solid #2a3f7d;border-radius:18px;max-width:640px;width:94%}
+footer{background:#04140d;padding:28px 18px;text-align:center;margin-top:30px}
+.fab{position:fixed;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px}.fab a{background:#2563eb;color:#fff;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;text-decoration:none;font-size:12px}
+.hero{width:100%;max-height:380px;object-fit:cover;border-radius:16px}.poster{max-width:420px;width:100%}
+.badge{background:#14532d;color:#bbf7d0;border-radius:999px;padding:2px 10px;font-size:13px}
+</style></head><body>
+<div id="app"></div>
+<dialog id="dlg"><div id="dlgBody"></div><button class="btn2" onclick="dlg.close()">বন্ধ করুন</button></dialog>
+<script>
+let D=null,tab='home',selClass=null,groupFilter='all';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tel=n=>'tel:'+String(n||'').replace(/[^\d+]/g,'');
+const clsName=id=>D.classes.find(c=>c.id==id)?.name||'';
+const grp=g=>g==='science'?'বিজ্ঞান বিভাগ':g==='humanities'?'মানবিক বিভাগ':'';
+async function api(p,m='GET',b){const r=await fetch(p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+(localStorage.tok||'')},body:b?JSON.stringify(b):undefined});const j=await r.json();if(!r.ok)throw new Error(j.error||'সমস্যা হয়েছে');return j;}
+async function load(){try{D=await api('/api/site');render();}catch{loginPage();}}
+function loginPage(msg=''){$('#app').innerHTML=`<main style="max-width:520px;text-align:center">
+<img class="poster" src="img/poster.png" alt=""><div class="card"><img src="img/logo.png" style="width:84px;border-radius:50%;background:#fff">
+<p>লগইন</p><h1>অ্যাকাউন্টে প্রবেশ করুন</h1><p>লগইন ছাড়া ওয়েবসাইটের কিছুই দেখা যাবে না। অভিভাবকদের জন্য প্রথমে শিক্ষার্থীর নামই ব্যবহারকারীর নাম ও পাসওয়ার্ড।</p>
+${msg?`<p class="err">${esc(msg)}</p>`:''}
+<label style="text-align:left;display:block">ব্যবহারকারীর নাম<input id="u"></label>
+<label style="text-align:left;display:block">পাসওয়ার্ড<input id="p" type="password"></label>
+<button class="btn" style="width:100%" onclick="doLogin()">লগইন করুন</button></div>${foot()}</main>`;}
+async function doLogin(){try{const r=await api('/api/login','POST',{username:$('#u').value,password:$('#p').value});localStorage.tok=r.token;load();}catch(e){loginPage(e.message);}}
+function logout(){localStorage.removeItem('tok');D=null;loginPage();}
+function foot(){return `<footer><h3>ইকরা মডেল একাডেমি</h3><p>পড়ো তোমার প্রভুর নামে</p><p>© 2026 ইকরা মডেল একাডেমি · সর্বস্বত্ব সংরক্ষিত</p><p>Made by Mahadi Hassin Tawsin<br>SSC 2027</p></footer>`;}
+const TABS=[['home','হোম'],['notice','নোটিশ'],['gallery','স্কুলের ছবি'],['classes','ক্লাসসমূহ'],['teachers','শিক্ষক'],['routine','রুটিন'],['results','রেজাল্ট'],['achievers','কৃতী শিক্ষার্থী'],['admission','ভর্তি'],['comments','মন্তব্য'],['contact','যোগাযোগ'],['account','আমার অ্যাকাউন্ট']];
+function render(){const admin=D.me.role==='admin';
+ $('#app').innerHTML=`<header><div class="brand"><img src="img/logo.png"><div><h1>ইকরা মডেল একাডেমি</h1><p>পড়ো তোমার প্রভুর নামে</p></div>
+ <span style="margin-left:auto">${esc(D.me.name)} <button class="btn2" onclick="logout()">লগআউট</button></span></div>
+ <nav>${TABS.map(([k,n])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${n}</button>`).join('')}${admin?`<button class="${tab==='admin'?'on':''}" onclick="go('admin')">অ্যাডমিন প্যানেল</button>`:''}</nav></header>
+ <main id="main">${page()}</main>${foot()}
+ <div class="fab"><a href="${tel(D.settings.phone)}">কল</a><a href="#" onclick="go('routine');return false">রুটিন</a><a href="#" onclick="go('results');return false">রেজাল্ট</a></div>`;
+ window.scrollTo(0,0);}
+function go(t){tab=t;render();}
+function page(){return {home,notice:()=>`<h2>নোটিশ</h2>`+noticeCards(),gallery,classes,teachers,routine,results,achievers,admission,comments,contact,account,admin}[tab]();}
+function noticeCards(){return D.notices.filter(n=>!n.archived).map(n=>`<div class="card"><h3>${esc(n.title)}</h3><p>${esc(n.date)}</p><p style="white-space:pre-line">${esc(n.body)}</p></div>`).join('')||'<p>কোনো নোটিশ নেই</p>';}
+function home(){const hero=D.gallery.find(g=>g.isHero)||D.gallery[0];
+ const opts=[['notice','নোটিশ','সর্বশেষ নোটিশ দেখুন'],['classes','ক্লাসসমূহ','সব ক্লাসের শিক্ষার্থী'],['teachers','শিক্ষক','স্যারদের তথ্য'],['routine','রুটিন','ক্লাস রুটিন'],['results','রেজাল্ট','পরীক্ষার ফলাফল'],['gallery','স্কুলের ছবি','ছবির গ্যালারি'],['admission','ভর্তি','ভর্তির তথ্য'],['contact','যোগাযোগ','ফোন ও ঠিকানা']];
+ return `<img class="hero" src="${hero?.photoUrl||''}"><div class="card"><h2>ইকরা মডেল একাডেমিতে স্বাগতম</h2>
+ <p>মোট শিক্ষার্থী ${D.students.filter(s=>!s.archived).length} জন · শিক্ষক ${D.teachers.filter(t=>t.status==='active').length} জন · ক্লাস ${D.classes.length}টি</p>
+ <p>স্কুলের সময়: সকাল 9:00 থেকে দুপুর 1:30 (শুক্রবার বাদে সব দিন)</p></div>
+ <h2>ওয়েবসাইটের অপশনসমূহ</h2><p>যা যা দেখতে পারবেন — প্রতিটি অপশনে গিয়ে বিস্তারিত তথ্য দেখুন। তথ্য যোগ, বদল বা বাদ দেওয়ার ক্ষমতা শুধু অ্যাডমিনের।</p>
+ <div class="grid">${opts.map((o,i)=>`<div class="card opt" onclick="go('${o[0]}')"><span class="num">0${i+1}</span><h3>${o[1]} ↗</h3><p>${o[2]}</p></div>`).join('')}</div>
+ <h2 onclick="go('notice')" style="cursor:pointer">সর্বশেষ নোটিশ ↗</h2>${noticeCards()}
+ <h2>আজকের স্যারদের অবস্থা</h2><div class="grid">${D.teachers.filter(t=>t.status==='active').map(t=>`<div class="card opt" onclick="teacherDlg(${t.id})"><b>${esc(t.name)}</b><br><span class="badge">কর্মরত</span></div>`).join('')}</div>`;}
+function gallery(){return `<h2>স্কুলের ছবি</h2><div class="grid">${D.gallery.filter(g=>!g.archived).map(g=>`<div class="card"><img class="tphoto" src="${g.photoUrl}"><p>${esc(g.caption)}</p><small>${esc(g.category)}</small></div>`).join('')}</div>`;}
+function classes(){if(selClass){const list=D.students.filter(s=>s.classId==selClass&&!s.archived&&(groupFilter==='all'||s.group===groupFilter)).sort((a,b)=>a.roll-b.roll);
+  const subs=D.subjects.filter(s=>s.classId==selClass);
+  return `<button class="btn2" onclick="selClass=null;render()">← সব ক্লাস</button><h2>${clsName(selClass)} — মোট ${list.length} জন</h2>
+  ${(selClass>=12)?`<p>${['all','science','humanities',''].map(g=>`<button class="btn2" onclick="groupFilter='${g}';render()">${g==='all'?'সবাই':g?grp(g):'বিভাগ দেওয়া হয়নি'}</button>`).join(' ')}</p>`:''}
+  <div class="card"><h3>বিষয়সমূহ (${subs.length}টি)</h3><p>${subs.map(s=>esc(s.name)).join(' · ')}</p></div>
+  <div class="card"><table><tr><th>রোল</th><th>নাম</th><th>বিভাগ</th><th>ফোন</th></tr>
+  ${list.map(s=>`<tr><td>${s.roll}</td><td><a href="#" onclick="studentDlg(${s.id});return false">${esc(s.name)}</a></td><td>${grp(s.group)}</td><td>${s.phone?`<a href="${tel(s.phone)}">${esc(s.phone)}</a>`:''}</td></tr>`).join('')}</table></div>`;}
+ return `<h2>ক্লাসসমূহ</h2><div class="grid">${D.classes.map(c=>`<div class="card opt" onclick="selClass=${c.id};groupFilter='all';render()"><h3>${esc(c.name)}</h3><p>${D.students.filter(s=>s.classId===c.id&&!s.archived).length} জন শিক্ষার্থী</p></div>`).join('')}</div>`;}
+function studentDlg(id){const s=D.students.find(x=>x.id===id);const rs=D.results.filter(r=>r.studentId===id);
+ $('#dlgBody').innerHTML=`<h2>${esc(s.name)}</h2><p>${clsName(s.classId)} ${grp(s.group)} · রোল ${s.roll}</p>${s.phone?`<p><a href="${tel(s.phone)}">${esc(s.phone)}</a></p>`:''}${resultHtml(rs)}`;dlg.showModal();}
+function teachers(){return `<h2>শিক্ষক (${D.teachers.filter(t=>t.status==='active').length} জন কর্মরত)</h2><div class="grid">
+ ${D.teachers.map(t=>`<div class="card">${t.photoUrl?`<img class="tphoto" src="${t.photoUrl}" onclick="teacherDlg(${t.id})">`:`<div class="tphoto" style="display:grid;place-items:center;font-size:64px;background:#13204d">${esc(t.name[0])}</div>`}
+ <h3><a href="#" onclick="teacherDlg(${t.id});return false">${esc(t.name)}</a></h3><p>${esc(t.designation)} · ${t.status==='active'?'কর্মরত':t.status==='retired'?'রিটায়ার্ড':'বাদ'}</p>
+ <button class="btn2" onclick="teacherDlg(${t.id})">বড় ছবি ও সব ডিটেইলস দেখো</button></div>`).join('')}</div>`;}
+function teacherDlg(id){const t=D.teachers.find(x=>x.id===id);
+ $('#dlgBody').innerHTML=`${t.photoUrl?`<img class="big" src="${t.photoUrl}">`:`<p>ছবি এখনো যোগ করা হয়নি</p>`}<h2>${esc(t.name)}</h2>
+ <p>${esc(t.designation)} · ${t.status==='active'?'কর্মরত':t.status}</p><p>${esc(t.about)}</p>
+ ${t.phone?`<p><a class="btn" href="${tel(t.phone)}">কল করুন ${esc(t.phone)}</a></p>`:''}`;dlg.showModal();}
+function routine(){const days=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+ if(!D.routine.length)return `<h2>রুটিন</h2><div class="card">রুটিন এখনো যোগ হয়নি। অ্যাডমিন প্যানেল থেকে যোগ করা যাবে।</div>`;
+ return `<h2>রুটিন</h2>`+D.classes.map(c=>{const rs=D.routine.filter(r=>r.classId===c.id);if(!rs.length)return'';
+  return `<div class="card"><h3>${esc(c.name)}</h3><table><tr><th>দিন</th><th>সময়</th><th>বিষয়</th><th>শিক্ষক</th></tr>
+  ${rs.sort((a,b)=>a.dayOfWeek-b.dayOfWeek||a.startTime.localeCompare(b.startTime)).map(r=>`<tr><td>${days[r.dayOfWeek]}</td><td>${r.startTime}–${r.endTime}</td><td>${r.isBreak?'বিরতি':esc(r.subject)}</td><td>${esc(D.teachers.find(t=>t.id===r.teacherId)?.name||'')}</td></tr>`).join('')}</table></div>`;}).join('');}
+function resultHtml(rs){if(!rs.length)return '<p>এখনো কোনো রেজাল্ট যোগ হয়নি।</p>';
+ return rs.map(r=>`<div class="card"><h3>${esc(r.exam)} ${esc(r.year||'')}</h3><p>${esc(r.details||'')}</p><p>মোট: ${esc(r.total||'')} · GPA: ${esc(r.gpa||'')} · মেধাক্রম: ${esc(r.merit||'')}</p></div>`).join('');}
+function results(){return `<h2>রেজাল্ট</h2>`+(D.results.length?D.results.map(r=>{const s=D.students.find(x=>x.id===r.studentId);return `<div class="card"><b>${esc(s?.name||'')}</b> — ${esc(r.exam)} ${esc(r.year||'')}<p>${esc(r.details||'')}</p><p>GPA: ${esc(r.gpa||'')}</p></div>`;}).join(''):'<div class="card">এখনো কোনো রেজাল্ট যোগ হয়নি।</div>');}
+function achievers(){return `<h2>কৃতী শিক্ষার্থী</h2>`+(D.achievers.length?`<div class="grid">${D.achievers.map(a=>`<div class="card">${a.photoUrl?`<img class="tphoto" src="${a.photoUrl}">`:''}<h3>${esc(a.name)}</h3><p>${esc(a.description||'')}</p></div>`).join('')}</div>`:'<div class="card">এখনো কৃতী শিক্ষার্থী যোগ হয়নি।</div>');}
+function admission(){return `<h2>ভর্তি</h2><div class="card" style="white-space:pre-line">${esc(D.settings.admissionInfo)}</div>`;}
+function comments(){return `<h2>মন্তব্য</h2>${D.comments.filter(c=>!c.hidden).map(c=>`<div class="card"><b>${esc(c.name)}</b> <small>${esc(c.date)}</small><p>${esc(c.text)}</p></div>`).join('')}
+ <div class="card"><textarea id="ct" placeholder="মন্তব্য লিখুন"></textarea><button class="btn" onclick="postComment()">মন্তব্য করুন</button></div>`;}
+async function postComment(){await api('/api/comment','POST',{text:$('#ct').value});load();}
+function contact(){const s=D.settings;return `<h2>যোগাযোগ</h2><div class="card">
+ <p>ফোন: <a href="${tel(s.phone)}">${esc(s.phone)}</a></p><p>ইমেইল: <a href="mailto:${esc(s.email)}">${esc(s.email)}</a></p>
+ <p>ঠিকানা: ${esc(s.address)}</p><p>প্রধান শিক্ষক: <a href="${tel('01783-880698')}">01783-880698</a> · সহ প্রধান শিক্ষক: <a href="${tel('01763-158290')}">01763-158290</a></p></div>`;}
+function account(){if(D.me.role==='admin')return `<div class="card" style="text-align:center"><h2>অ্যাডমিন</h2><p>অ্যাডমিন হিসেবে সব তথ্য যোগ, বদল ও বাদ দিতে পারবেন।</p><button class="btn" onclick="go('admin')">অ্যাডমিন প্যানেল</button></div>`;
+ const s=D.students.find(x=>x.id===D.me.studentId);const subs=D.subjects.filter(x=>x.classId===s.classId);
+ const rs=D.results.filter(r=>r.studentId===s.id);
+ return `<div class="card" style="text-align:center"><h2>${esc(s.name)}</h2><p>${clsName(s.classId)} · ${grp(s.group)} · রোল ${s.roll}</p></div>
+ <div class="card"><h3>আমার পরীক্ষার বিষয়সমূহ</h3><p>${clsName(s.classId)} · মোট ${subs.length}টি বিষয়</p><ol>${subs.map(x=>`<li>${esc(x.name)}</li>`).join('')}</ol></div>
+ <h3>আমার সব পরীক্ষার রেজাল্ট</h3>${resultHtml(rs)}
+ <div class="card"><h3>নিজের পাসওয়ার্ড বদলান</h3><p>ব্যবহারকারীর নাম শুধু অ্যাডমিন বদলাতে পারবে। অ্যাডমিন বর্তমান পাসওয়ার্ড দেখতে পারে, ভুলে গেলে ফিরিয়ে দিতে পারবে।</p>
+ <input id="cp" type="password" placeholder="বর্তমান পাসওয়ার্ড"><input id="np" type="password" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে 6 অক্ষর)">
+ <button class="btn" onclick="changePass()">পাসওয়ার্ড বদলান</button><p id="cmsg"></p></div>`;}
+async function changePass(){try{await api('/api/change-password','POST',{current:$('#cp').value,next:$('#np').value});$('#cmsg').textContent='পাসওয়ার্ড বদলে গেছে।';}catch(e){$('#cmsg').textContent=e.message;}}
+function admin(){const gl=D.guardianLogins;
+ return `<h2>অ্যাডমিন প্যানেল</h2>
+ <div class="card"><h3>শিক্ষার্থী যোগ করুন</h3><input id="sn" placeholder="নাম (হুবহু)"><select id="sc">${D.classes.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
+ <select id="sg"><option value="">বিভাগ নেই</option><option value="science">বিজ্ঞান</option><option value="humanities">মানবিক</option></select>
+ <input id="sr" type="number" placeholder="রোল"><input id="sp" placeholder="ফোন"><button class="btn" onclick="addStudent()">যোগ করুন</button></div>
+ <div class="card"><h3>নোটিশ যোগ করুন</h3><input id="nt" placeholder="শিরোনাম"><textarea id="nb" placeholder="বিবরণ"></textarea><button class="btn" onclick="addNotice()">যোগ করুন</button></div>
+ <div class="card"><h3>রেজাল্ট যোগ করুন</h3><select id="rs">${D.students.filter(s=>!s.archived).map(s=>`<option value="${s.id}">${esc(s.name)} (${clsName(s.classId)} রোল ${s.roll})</option>`).join('')}</select>
+ <input id="re" placeholder="পরীক্ষার নাম (যেমন: অর্ধবার্ষিক)"><input id="ry" placeholder="সাল"><textarea id="rd" placeholder="বিষয়ভিত্তিক নম্বর"></textarea>
+ <input id="rt" placeholder="মোট নম্বর"><input id="rg" placeholder="GPA"><input id="rm" placeholder="মেধাক্রম"><button class="btn" onclick="addResult()">যোগ করুন</button></div>
+ <div class="card"><h3>রুটিন পিরিয়ড যোগ করুন</h3><select id="rc">${D.classes.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
+ <select id="rday">${['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'].map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select>
+ <input id="rst" type="time" value="09:00"><input id="ren" type="time" value="09:35"><input id="rsub" placeholder="বিষয় (বিরতি হলে 'বিরতি' লিখুন)">
+ <select id="rtch"><option value="">শিক্ষক নেই</option>${D.teachers.filter(t=>t.status==='active').map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select>
+ <button class="btn" onclick="addRoutine()">যোগ করুন</button></div>
+ <div class="card"><h3>অভিভাবক লগইন (পাসওয়ার্ড দেখা/বদল)</h3><p>যাদের পাসওয়ার্ড বদলানো হয়েছে শুধু তারাই এখানে আছে; বাকিদের ব্যবহারকারীর নাম ও পাসওয়ার্ড = শিক্ষার্থীর নাম।</p>
+ ${gl.map(g=>{const s=D.students.find(x=>x.id===g.studentId);return `<p>${esc(s?.name||'')} — নাম: <b>${esc(g.username)}</b> · পাসওয়ার্ড: <b>${esc(g.password)}</b>
+ <button class="btn2" onclick="guardianReset(${g.studentId})">নামের লগইনে ফিরিয়ে দিন</button></p>`;}).join('')||'<p>কেউ এখনো পাসওয়ার্ড বদলায়নি।</p>'}</div>
+ <div class="card"><h3>শিক্ষক বাদ দিন (ইতিহাসে থাকবে)</h3>${D.teachers.filter(t=>t.status==='active').map(t=>`<p>${esc(t.name)} <button class="btn2" onclick="archiveTeacher(${t.id})">ডিলিট / বাদ দাও</button></p>`).join('')}</div>`;}
+async function addStudent(){await api('/api/admin/students','POST',{action:'add',item:{name:$('#sn').value,classId:+$('#sc').value,group:$('#sg').value,roll:+$('#sr').value,phone:$('#sp').value,photoUrl:null}});load();}
+async function addNotice(){await api('/api/admin/notices','POST',{action:'add',item:{title:$('#nt').value,body:$('#nb').value,date:new Date().toISOString().slice(0,10),pinned:false,archived:false}});load();}
+async function addResult(){await api('/api/admin/results','POST',{action:'add',item:{studentId:+$('#rs').value,exam:$('#re').value,year:$('#ry').value,details:$('#rd').value,total:$('#rt').value,gpa:$('#rg').value,merit:$('#rm').value}});load();}
+async function addRoutine(){const sub=$('#rsub').value;await api('/api/admin/routine','POST',{action:'add',item:{classId:+$('#rc').value,dayOfWeek:+$('#rday').value,startTime:$('#rst').value,endTime:$('#ren').value,subject:sub,isBreak:sub==='বিরতি',teacherId:+$('#rtch').value||null}});load();}
+async function guardianReset(id){await api('/api/admin/guardian','POST',{studentId:id,reset:true});load();}
+async function archiveTeacher(id){if(confirm('বাদ দেবেন? ইতিহাসে থাকবে।')){await api('/api/admin/teachers','POST',{action:'archive',id});load();}}
+load();
+</script></body></html>
