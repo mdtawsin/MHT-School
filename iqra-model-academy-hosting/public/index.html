@@ -36,29 +36,43 @@ section{scroll-margin-top:150px}.sec-h{cursor:pointer}.breakrow{background:#3a2c
 .small{font-size:13px;color:#a9bde9}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 @media(max-width:640px){.who{display:none}main{padding:12px 10px 30px}.tphoto{height:170px}}
 
-body{background:#040816;color:#eef2ff}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(3,7,24,.72),rgba(3,10,32,.88) 45%,rgba(2,12,10,.94)),url('img/gallery/hero.png') center/cover no-repeat fixed;filter:saturate(1.05)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 82% -10%,rgba(37,99,235,.34),transparent 62%),radial-gradient(760px 460px at -5% 32%,rgba(16,185,129,.20),transparent 60%),radial-gradient(680px 420px at 50% 115%,rgba(14,116,233,.18),transparent 62%)}
-header{background:rgba(5,11,34,.82);border-bottom:1px solid rgba(96,165,250,.28);box-shadow:0 12px 38px rgba(0,0,0,.38)}
-.card{background:linear-gradient(155deg,rgba(17,32,82,.82),rgba(7,17,48,.78));border:1px solid rgba(96,165,250,.30);backdrop-filter:blur(12px);box-shadow:0 18px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07)}
-.opt,nav button,.btn,.btn2,.fab a{position:relative;overflow:hidden;isolation:isolate;transition:transform .22s ease,border-color .22s ease,box-shadow .28s ease,background .22s ease}
-.opt::before,nav button::before,.btn::before,.btn2::before{content:"";position:absolute;inset:-45% -70%;z-index:-1;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.38) 48%,rgba(125,211,252,.55) 52%,transparent 63%);transform:translateX(-75%) rotate(4deg);opacity:0;pointer-events:none}
-.opt:hover,nav button:hover,.btn:hover,.btn2:hover{transform:translateY(-2px);border-color:#60a5fa;box-shadow:0 0 0 1px rgba(96,165,250,.45),0 0 26px rgba(59,130,246,.55),0 18px 42px rgba(0,0,0,.45)}
-.opt:hover::before,nav button:hover::before,.btn:hover::before,.btn2:hover::before{animation:lightSweep .72s ease-out}
-.opt:active,nav button:active,.btn:active,.btn2:active{transform:translateY(0) scale(.985);box-shadow:0 0 0 2px rgba(147,197,253,.75),0 0 38px rgba(59,130,246,.85),0 0 72px rgba(16,185,129,.35)}
-.opt:active::before,nav button:active::before,.btn:active::before,.btn2:active::before{animation:lightSweep .5s ease-out}
-@keyframes lightSweep{0%{transform:translateX(-78%) rotate(4deg);opacity:0}18%{opacity:1}100%{transform:translateX(78%) rotate(4deg);opacity:0}}
-.ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(125,211,252,.62) 28%,rgba(59,130,246,.28) 52%,transparent 72%);transform:translate(-50%,-50%) scale(0);animation:rippleGlow .72s ease-out forwards;z-index:2}
-@keyframes rippleGlow{0%{transform:translate(-50%,-50%) scale(0);opacity:.95}70%{opacity:.55}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
-nav button.on,.btn,.btn2.on{box-shadow:0 0 22px rgba(37,99,235,.62),inset 0 1px 0 rgba(255,255,255,.28)}
-.brand img,.poster{filter:drop-shadow(0 0 18px rgba(96,165,250,.38)) drop-shadow(0 18px 34px rgba(0,0,0,.55))}
-footer{background:linear-gradient(180deg,rgba(2,20,13,.88),rgba(1,10,7,.96));backdrop-filter:blur(10px)}
-@media(max-width:640px){body::before{background-attachment:scroll}}
+
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+:root{--bg:#050a18;--surface:#0a1730;--surface2:#0e1f3f;--text:#f4f7ff;--dim:#9db1d4;--border:#1e3560;--accent:#2e6bff;--navy2:#0e2148;--maroon:#e5484d;--gold:#38bdf8;--green:#34d399}
+body{font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;background:#050a18;background-image:radial-gradient(1000px 520px at 50% -10%,rgba(46,107,255,.22),transparent 65%),linear-gradient(rgba(59,130,246,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.05) 1px,transparent 1px);background-size:auto,44px 44px,44px 44px;color:#f4f7ff}
+header{background:rgba(5,10,24,.92);border-bottom:1px solid #1e3560}
+.brand{max-width:1152px}.brand img{width:44px;height:44px;box-shadow:0 0 0 2px #fff}
+.brand p{text-transform:uppercase;color:#7aa7ff;letter-spacing:.14em;font-size:11px}
+nav{max-width:1152px}main{max-width:1152px}
+nav button{background:#0a1730;border-color:#1e3560;transition:.2s}
+nav button:hover{border-color:#2e6bff;box-shadow:0 0 18px rgba(46,107,255,.45)}
+nav button.on{background:linear-gradient(135deg,#2e6bff,#1d4ed8);box-shadow:0 8px 28px rgba(46,107,255,.35),0 0 0 1px rgba(125,211,252,.5)}
+.card{background:linear-gradient(155deg,rgba(14,31,63,.92),rgba(10,23,48,.94));border:1px solid #1e3560;border-radius:24px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.opt{transition:.2s}.opt:hover{border-color:#2e6bff;box-shadow:0 0 28px rgba(46,107,255,.45);transform:translateY(-3px)}
+.btn{background:linear-gradient(135deg,#2e6bff,#1d4ed8);box-shadow:0 8px 28px rgba(46,107,255,.35);transition:.2s}
+.btn:hover{background:linear-gradient(135deg,#2e6bff,#1d4ed8);box-shadow:0 10px 34px rgba(46,107,255,.55)}
+.btn2{background:#0a1730;border-color:#1e3560;transition:.2s}.btn2:hover{border-color:#2e6bff;box-shadow:0 0 18px rgba(46,107,255,.4)}
+.btn2.on{background:linear-gradient(135deg,#2e6bff,#1d4ed8);box-shadow:0 8px 28px rgba(46,107,255,.35)}
+input,select,textarea{background:#050a18;border-color:#1e3560}input:focus,select:focus,textarea:focus{outline:none;border-color:#2e6bff;box-shadow:0 0 0 3px rgba(46,107,255,.25)}
+.num{color:#7aa7ff;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+h2{position:relative;padding-bottom:10px}h2::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:3px;border-radius:99px;background:linear-gradient(90deg,#2e6bff,#38bdf8)}
+footer{background:#073b22;border-top:1px solid #0a5c36}.fbot{border-top-color:#0a5c36}
+.amber{color:#fbbf24}.fab a{background:linear-gradient(135deg,#2e6bff,#1d4ed8);box-shadow:0 8px 28px rgba(46,107,255,.45)}
+.badge{background:#047857;color:#d1fae5}.badge.yellow{background:#b45309;color:#fef3c7}.badge.red{background:#b91c1c;color:#fee2e2}.badge.blue{background:#1d6fd1;color:#dbeafe}
+.poster{filter:drop-shadow(0 18px 36px rgba(46,107,255,.35))}
+.hero{border-color:#1e3560;box-shadow:0 0 40px rgba(46,107,255,.25)}
+.welcome .motto{color:#7aa7ff}.counters b{color:#38bdf8}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#2e6bff,#38bdf8);z-index:99;width:0}
+.masonry{columns:3;column-gap:14px}.masonry .card{break-inside:avoid;margin:0 0 14px}
+@media(max-width:800px){.masonry{columns:2}}
+.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:top;box-shadow:0 0 0 2px #fff3}
+.rollcirc{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#0e2148;color:#38bdf8;font-weight:700;border:1px solid #1e3560}
+.modalbox{position:fixed;inset:0;background:#000c;z-index:60;display:grid;place-items:center;padding:16px}
 </style></head><body>
-<div id="app"></div>
+<div id="progress"></div><div id="app"></div>
 <dialog id="dlg"><div id="dlgBody"></div><p><button class="btn2" onclick="dlg.close()">বন্ধ করুন</button></p></dialog>
 <script>
-let D=null,tab='home',selClass=null,groupFilter='all',routineClass=null,routineMode='today',showArchived=false,achYear='all',guardSearch='',attClass=null,attDate='';
+let D=null,tab='home',selClass=null,groupFilter='all',routineClass=null,routineMode='today',showArchived=false,achYear='all',guardSearch='',attClass=null,attDate='',galCat='সব',classSearch='',resExam='all',resClass='all',resRoll='',adminSec='students',lightIdx=0;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tel=n=>'tel:'+String(n||'').match(/\+?[\d\s\-()]+/)?.[0].replace(/[^\d+]/g,'');
 const clsName=id=>D.classes.find(c=>c.id==id)?.name||'';
@@ -69,48 +83,57 @@ async function api(p,m='GET',b){const r=await fetch(p,{method:m,headers:{'Conten
 async function load(keep){try{D=await api('/api/site');if(!attDate)attDate=D.today;render(keep);}catch{loginPage();}}
 function foot(){const s=D?D.settings:{phone:'01628-081456',email:'ashrafrahim3344@gmail.com',address:'উদয় সাধুর হাট (পূর্ব বাজার), চরমটুয়া, সদর, নোয়াখালী',maps:'#',facebook:'#'};
 return `<footer><div class="fcols">
-<div><div class="row"><img src="img/logo.png" style="width:52px;height:52px;border-radius:50%"><h3 style="margin:0">ইকরা মডেল একাডেমি</h3></div><p>পড়ো তোমার প্রভুর নামে</p><p class="small">আধুনিক ও নৈতিক শিক্ষার অনন্য সমন্বয়। প্লে থেকে দশম শ্রেণি পর্যন্ত।</p></div>
-<div><h3>দ্রুত লিংক</h3><p><a href="#" onclick="go('classes');return false">ক্লাসসমূহ</a><br><a href="#" onclick="go('routine');return false">রুটিন</a><br><a href="#" onclick="go('results');return false">রেজাল্ট</a><br><a href="#" onclick="go('teachers');return false">শিক্ষক</a><br><a href="#" onclick="go('notice');return false">নোটিশ</a></p></div>
+<div><div class="row"><img src="img/logo.png" style="width:52px;height:52px;border-radius:50%"><h3 style="margin:0">ইকরা মডেল একাডেমি</h3></div><p>পড়ো তোমার প্রভুর নামে</p><p class="small">আমরা সবসময় শিক্ষার্থীদের সর্বোত্তম শিক্ষা, সর্বোত্তম শিক্ষাদান সহায়তা দিতে এবং তাদের দক্ষতা বিকাশে যত্ন নিতে চেষ্টা করি। আধুনিক ও নৈতিক শিক্ষার অনন্য সমন্বয়।</p><p class="amber">স্থাপিত: 2000 সাল</p></div>
+<div><h3>দ্রুত লিংক</h3><p>${[['home','হোম'],['notice','নোটিশ'],['gallery','স্কুলের ছবি'],['classes','ক্লাসসমূহ'],['teachers','শিক্ষক'],['routine','রুটিন'],['results','রেজাল্ট'],['achievers','কৃতী শিক্ষার্থী'],['subjects','বিষয়'],['admission','ভর্তি'],['contact','যোগাযোগ']].map(x=>`<a href="#" onclick="go('${x[0]}');return false">${x[1]}</a>`).join('<br>')}</p></div>
 <div><h3>যোগাযোগ</h3><p>📞 <a href="${tel(s.phone)}">${esc(s.phone)}</a><br>✉️ <a href="mailto:${esc(s.email)}">${esc(s.email)}</a><br>📍 <a href="${esc(s.maps||'#')}" target="_blank" rel="noopener">${esc(s.address)}</a><br><a href="${esc(s.facebook||'#')}" target="_blank" rel="noopener">Facebook পেজ</a></p></div>
-</div><div class="fbot"><p>© 2026 ইকরা মডেল একাডেমি · সর্বস্বত্ব সংরক্ষিত</p><p><b>Made by Mahadi Hassin Tawsin</b><br>SSC 2027</p></div></footer>`;}
+</div><div class="fbot"><p>© 2026 ইকরা মডেল একাডেমি · সর্বস্বত্ব সংরক্ষিত | Made by Mahadi Hassin Tawsin</p><p class="amber"><b>SSC 2027</b></p></div></footer>`;}
 function loginPage(msg=''){$('#app').innerHTML=`
 <header><div class="brand"><img src="img/logo.png" alt="লোগো"><div><h1>ইকরা মডেল একাডেমি</h1><p>পড়ো তোমার প্রভুর নামে</p></div>
 <span class="who"><a href="${tel('01628-081456')}">01628-081456</a><br><a href="mailto:ashrafrahim3344@gmail.com">ashrafrahim3344@gmail.com</a></span></div></header>
-<main><div class="welcome"><p class="num">📖 স্বাগতম</p><h1>ইকরা মডেল একাডেমিতে স্বাগতম</h1>
+<main><div class="welcome"><p class="num">স্বাগতম</p><h1>ইকরা মডেল একাডেমি<span style="color:#5b93ff">তে স্বাগতম</span></h1>
 <p class="motto">“পড়ো তোমার প্রভুর নামে”</p>
 <p>আধুনিক ও নৈতিক শিক্ষার অনন্য সমন্বয়। লগইন ছাড়া ওয়েবসাইটের কিছুই দেখা যাবে না — অভিভাবক ও অ্যাডমিন, সবাইকে আগে লগইন করতে হবে।</p></div>
 <img class="poster" src="img/poster.png" alt="ভর্তি চলছে পোস্টার">
-<div class="loginwrap"><div class="card" style="text-align:center"><img src="img/logo.png" style="width:84px;height:84px;border-radius:50%">
+<div class="loginwrap"><div class="card" style="text-align:center"><img src="img/logo.png" style="width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 2px #fff">
 <p class="num">লগইন</p><h2>অ্যাকাউন্টে প্রবেশ করুন</h2>
 <p>অভিভাবকদের জন্য প্রথমে শিক্ষার্থীর নামই ব্যবহারকারীর নাম ও পাসওয়ার্ড।</p>
 ${msg?`<p class="err">${esc(msg)}</p>`:''}
 <label style="text-align:left;display:block">ব্যবহারকারীর নাম<input id="u" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()"></label>
 <label style="text-align:left;display:block">পাসওয়ার্ড</label>
-<div class="passrow"><input id="p" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><button class="btn2" type="button" onclick="togglePass()">দেখুন</button></div>
+<div class="passrow"><input id="p" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><button class="btn2" type="button" id="passBtn" onclick="togglePass()">দেখুন</button></div>
 <button class="btn" style="width:100%" onclick="doLogin()">লগইন করুন</button>
-<p class="small">অভিভাবক শুধু দেখতে ও মন্তব্য করতে পারবেন, কিছু বদলাতে পারবেন না। তথ্য যোগ, বদল বা বাদ দেওয়ার ক্ষমতা শুধু অ্যাডমিনের। পাসওয়ার্ড ভুলে গেলে অ্যাডমিনের সাথে যোগাযোগ করুন।</p>
+<p class="small">🛡️ অভিভাবক শুধু দেখতে ও মন্তব্য করতে পারবেন, কিছু বদলাতে পারবেন না। তথ্য যোগ, বদল বা বাদ দেওয়ার ক্ষমতা শুধু অ্যাডমিনের। পাসওয়ার্ড ভুলে গেলে অ্যাডমিনের সাথে যোগাযোগ করুন।</p>
 </div></div></main>${foot()}`;window.scrollTo(0,0);}
-function togglePass(){const p=$('#p');p.type=p.type==='password'?'text':'password';}
+function togglePass(){const p=$('#p');p.type=p.type==='password'?'text':'password';$('#passBtn').textContent=p.type==='password'?'দেখুন':'লুকান';}
 async function doLogin(){try{const r=await api('/api/login','POST',{username:$('#u').value,password:$('#p').value});localStorage.tok=r.token;tab='home';
-document.addEventListener('pointerdown',e=>{const el=e.target.closest('.opt,nav button,.btn,.btn2,.fab a');if(!el)return;const r=el.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');sp.className='ripple';sp.style.width=sp.style.height=d+'px';sp.style.left=(e.clientX-r.left)+'px';sp.style.top=(e.clientY-r.top)+'px';el.appendChild(sp);setTimeout(()=>sp.remove(),760);});
+
 load();}catch(e){loginPage(e.message);}}
 function logout(){localStorage.removeItem('tok');D=null;loginPage();}
 const TABS=[['home','হোম'],['notice','নোটিশ'],['gallery','স্কুলের ছবি'],['classes','ক্লাসসমূহ'],['teachers','শিক্ষক'],['routine','রুটিন'],['results','রেজাল্ট'],['achievers','কৃতী শিক্ষার্থী'],['admission','ভর্তি'],['comments','মন্তব্য'],['contact','যোগাযোগ'],['account','আমার অ্যাকাউন্ট']];
 function render(keep){const y=keep?window.scrollY:0;
  $('#app').innerHTML=`<header><div class="brand"><img src="img/logo.png"><div><h1>ইকরা মডেল একাডেমি</h1><p>পড়ো তোমার প্রভুর নামে</p></div>
  <span class="who">${esc(D.me.name)}<br><button class="btn2" onclick="logout()">লগআউট</button></span></div>
- <nav id="nav">${TABS.map(([k,n])=>`<button data-t="${k}" class="${tab===k?'on':''}" onclick="go('${k}')">${n}</button>`).join('')}${isAdmin()?`<button data-t="admin" class="${tab==='admin'?'on':''}" onclick="go('admin')">অ্যাডমিন প্যানেল</button>`:''}</nav></header>
+ <nav id="nav">${TABS.map(([k,n])=>`<button data-t="${k}" class="${tab===k?'on':''}" onclick="go('${k}')">${n}</button>`).join('')}${isAdmin()?`<button data-t="attendance" class="${tab==='attendance'?'on':''}" onclick="go('attendance')">হাজিরা</button><button data-t="admin" class="${tab==='admin'?'on':''}" onclick="go('admin')">অ্যাডমিন প্যানেল</button>`:''}</nav></header>
  <main id="main">${page()}</main>${foot()}
  <div class="fab"><a href="${tel(D.settings.phone)}">কল</a><a href="#" onclick="go('routine');return false">রুটিন</a><a href="#" onclick="go('results');return false">রেজাল্ট</a></div>`;
- window.scrollTo(0,y);if(tab==='home')spy();}
+ window.scrollTo(0,y);if(tab==='home')spy();if(tab==='admin')document.querySelectorAll('[data-sec]').forEach(e=>e.style.display=e.dataset.sec===adminSec?'':'none');
+ if(!sessionStorage.welcomed){sessionStorage.welcomed=1;const hero=D.gallery.find(g=>g.isHero&&!g.archived);
+  const m=document.createElement('div');m.className='modalbox';m.id='welcomeModal';
+  m.innerHTML=`<div class="card" style="max-width:520px;width:100%;text-align:center;padding:0;overflow:hidden">
+  ${hero?`<img src="${hero.photoUrl}" style="width:100%;height:220px;object-fit:cover">`:''}
+  <img src="img/logo.png" style="width:84px;height:84px;border-radius:50%;margin-top:-42px;position:relative;box-shadow:0 0 0 3px #fff">
+  <h2 style="text-align:center">ইকরা মডেল একাডেমিতে স্বাগতম</h2><p class="motto" style="color:#7aa7ff">পড়ো তোমার প্রভুর নামে</p>
+  <p style="padding:0 18px"><button class="btn" onclick="document.getElementById('welcomeModal').remove()">ওয়েবসাইটে প্রবেশ করুন</button>
+  <button class="btn2" onclick="document.getElementById('welcomeModal').remove();go('contact')">যোগাযোগ</button></p></div>`;
+  document.body.appendChild(m);}}
 function go(t){tab=t;if(t!=='classes')selClass=selClass;render();}
 function spy(){const map={secNotice:'notice',secGallery:'gallery',secTeachers:'teachers',secClasses:'classes',secAdmission:'admission',secContact:'contact',secComments:'comments'};
  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===(map[e.target.id]||'home')));}}, {rootMargin:'-40% 0px -55% 0px'});
  document.querySelectorAll('section[id]').forEach(s=>io.observe(s));}
-function page(){return {home,notice:()=>`<h2>নোটিশ</h2>`+noticeCards(true),gallery,classes,teachers,routine,results,achievers,admission,comments,contact,account,admin}[tab]();}
+function page(){return {home,subjects,attendance,notice:()=>`<h2>স্কুলের নোটিশ</h2>`+noticeCards(true),gallery,classes,teachers,routine,results,achievers,admission,comments,contact,account,admin}[tab]();}
 function noticeCards(full){const list=D.notices.filter(n=>full&&showArchived?true:!n.archived).sort((a,b)=>(b.pinned-a.pinned)||String(b.date).localeCompare(a.date));
  return (full&&isAdmin()?`<p><button class="btn2" onclick="showArchived=!showArchived;render(true)">${showArchived?'শুধু চালু নোটিশ':'আর্কাইভসহ সব নোটিশ'}</button></p>`:'')
- +(list.map(n=>`<div class="card opt" ${full?'':`onclick="go('notice')"`}><h3>${n.pinned?'📌 ':''}${esc(n.title)} ${n.archived?'<span class="badge grey">আর্কাইভ</span>':''}</h3><p class="small">${esc(n.date)}</p><p style="white-space:pre-line">${esc(n.body)}</p>
+ +(list.map(n=>`<div class="card opt" ${full?'':`onclick="go('notice')"`}><h3>${n.pinned?'<span class="badge yellow">📌 পিন করা</span> ':''}${esc(n.title)} ${n.archived?'<span class="badge grey">আর্কাইভ</span>':''}</h3><p class="small">${esc(n.date)}</p><p style="white-space:pre-line">${esc(n.body)}</p>
  ${full&&isAdmin()?`<button class="btn2" onclick="editNotice(${n.id})">বদলান</button>${n.archived?`<button class="btn2" onclick="act('notices','restore',${n.id})">ফেরত আনুন</button>`:`<button class="btn2 danger" onclick="act('notices','archive',${n.id})">আর্কাইভ করুন</button>`}`:''}</div>`).join('')||'<div class="card">কোনো নোটিশ নেই</div>');}
 function teacherStatus(t){const today=D.today;const leave=D.teacherLeave.find(l=>l.teacherId===t.id&&l.from<=today&&l.to>=today&&!l.archived);
  if(leave)return['ছুটিতে','blue',''];
@@ -125,42 +148,59 @@ function teacherStatus(t){const today=D.today;const leave=D.teacherLeave.find(l=
 function teacherBoard(){const act=D.teachers.filter(t=>t.status==='active');
  const st=act.map(t=>teacherStatus(t)[0]);
  return `<div class="counters card"><div><b>${st.filter(s=>s.startsWith('✓')).length}</b>আজ উপস্থিত</div>
- <div><b>${st.filter(s=>s.startsWith('✗')).length}</b>আজ অনুপস্থিত</div><div><b>${act.length}</b>মোট অ্যাক্টিভ স্যার</div></div>
+ <div><b>${st.filter(s=>s.startsWith('✗')).length}</b>আজ অনুপস্থিত</div>
+ <div><b>${st.filter(s=>s==='ছুটিতে').length}</b>ছুটিতে</div><div><b>${act.length}</b>মোট অ্যাক্টিভ স্যার</div></div>
  <div class="grid">${act.map(t=>{const[s,c,time]=teacherStatus(t);return `<div class="card opt" onclick="teacherDlg(${t.id})">
  ${t.photoUrl?`<img class="tphoto" src="${t.photoUrl}">`:`<div class="tphoto" style="display:grid;place-items:center;font-size:64px;background:#13204d">${esc(t.name[0])}</div>`}
  <h3>${esc(t.name)}</h3><span class="badge ${c}">${s}${time?' · '+esc(time):''}</span></div>`;}).join('')}</div>`;}
 function home(){const hero=D.gallery.find(g=>g.isHero&&!g.archived)||D.gallery.find(g=>!g.archived);
- const opts=[['notice','নোটিশ','সর্বশেষ নোটিশ ও ঘোষণা'],['classes','ক্লাসসমূহ','সব ক্লাসের শিক্ষার্থী ও বিষয়'],['teachers','শিক্ষক','স্যারদের তথ্য ও আজকের অবস্থা'],['routine','রুটিন','প্রতিটি ক্লাসের রুটিন'],['results','রেজাল্ট','পরীক্ষার ফলাফল'],['achievers','কৃতী শিক্ষার্থী','সাফল্যের গল্প'],['gallery','স্কুলের ছবি','ছবির গ্যালারি'],['admission','ভর্তি','ভর্তির তথ্য ও কাগজপত্র'],['comments','মন্তব্য','আপনার মতামত লিখুন'],['contact','যোগাযোগ','ফোন, ইমেইল ও ঠিকানা']];
- const now=new Date();const dow=new Date(D.today+'T12:00:00').getDay();
+ const opts=[['classes','🎓','শিক্ষার্থী','ক্লাস অনুযায়ী সব শিক্ষার্থীর তালিকা'],['teachers','👨‍🏫','শিক্ষক','স্যারদের তথ্য ও আজকের অবস্থা'],['results','🏆','রেজাল্ট','পরীক্ষার ফলাফল'],['routine','🗓️','ক্লাস রুটিন','প্রতিটি ক্লাসের রুটিন'],['subjects','📚','বিষয়সমূহ','ক্লাসভিত্তিক সব বিষয়'],['comments','💬','মন্তব্য','আপনার মতামত লিখুন'],['gallery','🖼️','স্কুলের ছবি','ছবির গ্যালারি'],['notice','📌','নোটিশ বোর্ড','সর্বশেষ নোটিশ ও ঘোষণা'],['achievers','⭐','কৃতী শিক্ষার্থী','সাফল্যের গল্প'],['admission','📝','ভর্তি তথ্য','ভর্তির তথ্য ও কাগজপত্র'],['contact','📞','যোগাযোগ','ফোন, ইমেইল ও ঠিকানা']];
+ const dow=new Date(D.today+'T12:00:00').getDay();
  const days=(D.settings.schoolDays||'6,0,1,2,3,4').split(',').map(Number);
- const hm=now.toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka',hour12:false}).slice(0,5);
+ const hm=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka',hour12:false}).slice(0,5);
  const open=days.includes(dow)&&hm>=(D.settings.schoolStart||'09:00')&&hm<=(D.settings.schoolEnd||'13:30');
  const cur=D.routine.find(r=>r.dayOfWeek===dow&&hm>=r.startTime&&hm<=r.endTime);
- return `${hero?`<img class="hero" src="${hero.photoUrl}" alt="">`:''}
- <div class="welcome"><h1>ইকরা মডেল একাডেমিতে স্বাগতম</h1><p class="motto">“পড়ো তোমার প্রভুর নামে”</p>
- <p>${esc(D.settings.about||'')}</p><p class="small">স্থাপিত: ${esc(D.settings.established||'2000')} সাল · ${esc(D.settings.address)}</p></div>
- <div class="card"><b>আজ ${DAYS[dow]}, ${D.today}</b> · স্কুল ${open?'<span class="badge">এখন খোলা</span>':'<span class="badge red">এখন বন্ধ</span>'}
- · সময়: সকাল 9:00 থেকে দুপুর 1:30 (শুক্রবার বাদে সব দিন)${cur?` · এখন চলছে: ${esc(clsName(cur.classId))} — ${cur.isBreak?'বিরতি':esc(cur.subject)}`:''}</div>
- <div class="counters card"><div><b>${D.students.filter(s=>!s.archived).length}</b>শিক্ষার্থী</div>
- <div><b>${D.teachers.filter(t=>t.status==='active').length}</b>শিক্ষক</div><div><b>${D.classes.length}</b>ক্লাস</div>
- <div><b>${D.achievers.filter(a=>!a.archived).length}</b>কৃতী শিক্ষার্থী</div></div>
+ const counters=[[D.students.filter(s=>!s.archived).length,'শিক্ষার্থী'],[D.teachers.filter(t=>t.status==='active').length,'কর্মরত শিক্ষক'],[D.classes.length,'ক্লাস'],[D.results.filter(r=>!r.archived).length,'পরীক্ষার রেজাল্ট']];
+ return `<section><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center">
+ <div><p class="num">শিক্ষাই আলো · প্লে থেকে দশম শ্রেণি</p>
+ <h1 style="font-size:clamp(32px,6vw,54px);margin:10px 0">ইকরা মডেল <span style="color:#5b93ff">একাডেমি</span></h1>
+ <p class="motto" style="color:#7aa7ff;font-size:19px">“পড়ো তোমার প্রভুর নামে”</p>
+ <p>📍 ${esc(D.settings.address)}<br>🕘 সকাল 9:00 থেকে দুপুর 1:30 (শুক্রবার বাদে সব দিন)</p>
+ <p><button class="btn" onclick="go('classes')">ক্লাসসমূহ দেখুন</button> <button class="btn2" onclick="go('contact')">যোগাযোগ</button></p></div>
+ <div>${hero?`<img class="hero" src="${hero.photoUrl}" alt="">`:`<div class="card" style="text-align:center;font-size:90px">📖</div>`}</div></div>
+ <div class="counters card">${counters.map((c,i)=>`<div><span class="num">0${i+1}</span><b>${c[0]}</b>${c[1]}</div>`).join('')}</div></section>
+ <section><div class="card" style="text-align:center"><img src="img/logo.png" style="width:104px;height:104px;border-radius:50%;box-shadow:0 0 0 2px #fff">
+ <h2 style="text-align:center">আমাদের সম্পর্কে</h2><p><span class="badge blue">স্থাপিত: ${esc(D.settings.established||'2000')} সাল</span></p>
+ <p>${esc(D.settings.about||'')}</p>
+ <p><a class="btn2" href="${esc(D.settings.facebook||'#')}" target="_blank" rel="noopener">Facebook পেজ</a>
+ <a class="btn2" href="${esc(D.settings.maps||'#')}" target="_blank" rel="noopener">মানচিত্রে দেখুন</a></p></div></section>
+ <section><div class="card"><b>আজ ${DAYS[dow]}, ${D.today}</b> · ${open?'<span class="badge">স্কুল এখন খোলা আছে</span>':'<span class="badge yellow">স্কুল এখন বন্ধ</span>'}
+ ${cur?` · <span class="badge blue">এখন চলছে: ${esc(clsName(cur.classId))} — ${cur.isBreak?'বিরতি':esc(cur.subject)}</span>`:''}</div></section>
  <section id="secOptions"><h2>ওয়েবসাইটের অপশনসমূহ</h2><p>যা যা দেখতে পারবেন — প্রতিটি অপশনে ক্লিক করে বিস্তারিত দেখুন। তথ্য যোগ, বদল বা বাদ দেওয়ার ক্ষমতা শুধু অ্যাডমিনের।</p>
- <div class="grid">${opts.map((o,i)=>`<div class="card opt" onclick="go('${o[0]}')"><span class="num">${String(i+1).padStart(2,'0')}</span><h3>${o[1]} ↗</h3><p>${o[2]}</p></div>`).join('')}</div></section>
+ <div class="grid">${opts.map((o,i)=>`<div class="card opt" onclick="go('${o[0]}')"><span class="num">${String(i+1).padStart(2,'0')}</span>
+ <div style="width:52px;height:52px;border-radius:50%;background:#0e2148;display:grid;place-items:center;font-size:24px;margin:8px 0">${o[1]}</div>
+ <h3>${o[2]}</h3><p>${o[3]}</p><b style="color:#38bdf8">দেখুন →</b></div>`).join('')}</div></section>
  <section id="secNotice"><h2 class="sec-h" onclick="go('notice')">সর্বশেষ নোটিশ ↗</h2>${noticeCards(false)}</section>
+ <section id="secGallery"><h2 class="sec-h" onclick="go('gallery')">আমাদের গ্যালারি ↗</h2>${galleryGrid(6)}</section>
  <section id="secTeachers"><h2 class="sec-h" onclick="go('teachers')">আজকের স্যারদের অবস্থা ↗</h2>${teacherBoard()}</section>
- <section id="secClasses"><h2 class="sec-h" onclick="go('classes')">ক্লাসসমূহ ↗</h2><div class="grid">
+ <section id="secAchievers"><h2 class="sec-h" onclick="go('achievers')">কৃতী শিক্ষার্থী ↗</h2>${achieverGrid(3)}</section>
+ <section id="secClasses"><h2 class="sec-h" onclick="go('classes')">প্লে থেকে দশম শ্রেণি ↗</h2><div class="grid">
  ${D.classes.map(c=>`<div class="card opt" onclick="selClass=${c.id};groupFilter='all';go('classes')"><h3>${esc(c.name)}</h3><p>${D.students.filter(s=>s.classId===c.id&&!s.archived).length} জন শিক্ষার্থী</p></div>`).join('')}</div></section>
- <section id="secGallery"><h2 class="sec-h" onclick="go('gallery')">স্কুলের ছবি ↗</h2>${galleryGrid(6)}</section>
  <section id="secAdmission"><h2 class="sec-h" onclick="go('admission')">ভর্তি ↗</h2><div class="card" style="white-space:pre-line">${esc(D.settings.admissionInfo)}</div></section>
  <section id="secContact"><h2 class="sec-h" onclick="go('contact')">যোগাযোগ ↗</h2>${contactCard()}</section>
  <section id="secComments"><h2 class="sec-h" onclick="go('comments')">মন্তব্য ↗</h2>${commentList(3)}</section>`;}
-function galleryGrid(limit){let list=D.gallery.filter(g=>showArchived&&isAdmin()?true:!g.archived);if(limit)list=list.slice(0,limit);
- return `<div class="grid">${list.map(g=>`<div class="card">${g.photoUrl?`<img class="tphoto" src="${g.photoUrl}" onclick="photoDlg('${esc(g.photoUrl)}','${esc(g.caption)}')">`:''}
+
+function galleryGrid(limit){let list=D.gallery.filter(g=>(showArchived&&isAdmin()?true:!g.archived)&&(galCat==='সব'||(g.category||'অন্যান্য')===galCat));if(limit)list=list.slice(0,limit);
+ return `<div class="masonry">${list.map((g,i)=>`<div class="card" style="padding:10px">${g.photoUrl?`<img class="tphoto" style="height:auto;transition:.3s" src="${g.photoUrl}" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform=''" onclick="lightbox(${i})">`:''}
  <p>${esc(g.caption)} ${g.isHero?'<span class="badge">প্রধান ছবি</span>':''} ${g.archived?'<span class="badge grey">আর্কাইভ</span>':''}</p><small class="small">${esc(g.category||'')}</small>
  ${isAdmin()&&!limit?`<p><button class="btn2" onclick="editGallery(${g.id})">বদলান</button><button class="btn2" onclick="setHero(${g.id})">প্রধান ছবি করুন</button>
  ${g.archived?`<button class="btn2" onclick="act('gallery','restore',${g.id})">ফেরত আনুন</button>`:`<button class="btn2 danger" onclick="act('gallery','archive',${g.id})">আর্কাইভ</button>`}</p>`:''}</div>`).join('')||'<div class="card">কোনো ছবি নেই</div>'}</div>`;}
-function gallery(){return `<h2>স্কুলের ছবি</h2>${isAdmin()?`<p><button class="btn2" onclick="showArchived=!showArchived;render(true)">${showArchived?'শুধু চালু ছবি':'আর্কাইভসহ সব'}</button></p>`:''}${galleryGrid(0)}`;}
-function photoDlg(src,cap){$('#dlgBody').innerHTML=`<img class="big" src="${src}"><p>${esc(cap)}</p>`;dlg.showModal();}
+function gallery(){const cats=['সব','ক্যাম্পাস','ক্লাসরুম','অনুষ্ঠান','খেলাধুলা','শিক্ষক-শিক্ষার্থী','অন্যান্য'];
+ return `<h2>স্কুলের ছবি</h2><p>${cats.map(c=>`<button class="btn2 ${galCat===c?'on':''}" onclick="galCat='${c}';render(true)">${c}</button>`).join(' ')}</p>
+ ${isAdmin()?`<p><button class="btn2" onclick="showArchived=!showArchived;render(true)">${showArchived?'শুধু চালু ছবি':'আর্কাইভসহ সব'}</button></p>`:''}${galleryGrid(0)}`;}
+function lightbox(i){const list=D.gallery.filter(g=>!g.archived&&(galCat==='সব'||(g.category||'অন্যান্য')===galCat));lightIdx=(i+list.length)%list.length;const g=list[lightIdx];if(!g)return;
+ $('#dlgBody').innerHTML=`<img class="big" src="${g.photoUrl}"><p>${esc(g.caption)}</p>
+ <p><button class="btn2" onclick="lightbox(${lightIdx-1})">← আগের</button> <button class="btn2" onclick="lightbox(${lightIdx+1})">পরের →</button></p>`;if(!dlg.open)dlg.showModal();}
 function classes(){if(selClass){const all=D.students.filter(s=>s.classId==selClass&&!s.archived);
   const list=all.filter(s=>groupFilter==='all'||(s.group||'')===groupFilter).sort((a,b)=>a.roll-b.roll);
   const subs=D.subjects.filter(s=>s.classId==selClass);
@@ -176,9 +216,10 @@ function classes(){if(selClass){const all=D.students.filter(s=>s.classId==selCla
   <td>${s.phone?`<a href="${tel(s.phone)}">${esc(s.phone)}</a>`:''}</td>
   ${isAdmin()?`<td><button class="btn2" onclick="editStudent(${s.id})">বদলান</button><button class="btn2 danger" onclick="if(confirm('আর্কাইভ করবেন? ইতিহাসে থাকবে।'))act('students','archive',${s.id})">ডিলিট / আর্কাইভ</button></td>`:''}</tr>`).join('')}</table>
   ${list.length?'':'<p>এই ক্লাসে এখনো শিক্ষার্থী যোগ হয়নি।</p>'}</div>`;}
- return `<h2>ক্লাসসমূহ</h2><div class="grid">${D.classes.slice().sort((a,b)=>(a.sortOrder||a.id)-(b.sortOrder||b.id)).map(c=>`
+ return `<h2>ক্লাসসমূহ</h2><input placeholder="ক্লাস খুঁজুন" value="${esc(classSearch)}" oninput="classSearch=this.value;clearTimeout(window._cs);window._cs=setTimeout(()=>{render(true);const q=document.querySelector('main input');q.focus();q.setSelectionRange(q.value.length,q.value.length);},350)">
+ <div class="grid">${D.classes.filter(c=>c.name.includes(classSearch)).slice().sort((a,b)=>(a.sortOrder||a.id)-(b.sortOrder||b.id)).map(c=>`
  <div class="card opt" onclick="selClass=${c.id};groupFilter='all';render()"><h3>${esc(c.name)}</h3>
- <p>${D.students.filter(s=>s.classId===c.id&&!s.archived).length} জন শিক্ষার্থী · ${D.subjects.filter(s=>s.classId===c.id).length}টি বিষয়</p></div>`).join('')}</div>`;}
+ <p>${D.students.filter(s=>s.classId===c.id&&!s.archived).length} জন শিক্ষার্থী${c.id>=12?` · বিজ্ঞান ${D.students.filter(s=>s.classId===c.id&&s.group==='science'&&!s.archived).length} · মানবিক ${D.students.filter(s=>s.classId===c.id&&s.group==='humanities'&&!s.archived).length}`:''} · ${D.subjects.filter(s=>s.classId===c.id).length}টি বিষয়</p><b style="color:#38bdf8">শিক্ষার্থী দেখুন →</b></div>`).join('')}</div>`;}
 function studentDlg(id){const s=D.students.find(x=>x.id===id);const rs=D.results.filter(r=>r.studentId===id&&!r.archived);
  const att=D.studentAttendance.filter(a=>a.studentId===id);
  $('#dlgBody').innerHTML=`${s.photoUrl?`<img class="big" src="${s.photoUrl}">`:''}<h2>${esc(s.name)}</h2>
@@ -187,9 +228,9 @@ function studentDlg(id){const s=D.students.find(x=>x.id===id);const rs=D.results
  <p>হাজিরা: ${att.filter(a=>a.present).length} দিন উপস্থিত / ${att.length} দিনের রেকর্ড</p>
  <h3>পরীক্ষার রেজাল্ট</h3>${resultHtml(rs)}`;dlg.showModal();}
 function teachers(){const act=D.teachers.filter(t=>t.status==='active'),hist=D.teachers.filter(t=>t.status!=='active');
- const card=t=>`<div class="card">${t.photoUrl?`<img class="tphoto" src="${t.photoUrl}" onclick="teacherDlg(${t.id})">`:`<div class="tphoto" style="display:grid;place-items:center;font-size:64px;background:#13204d" onclick="teacherDlg(${t.id})">${esc(t.name[0]||'?')}</div>`}
+ const card=t=>`<div class="card">${t.photoUrl?`<img class="avatar" src="${t.photoUrl}" onclick="teacherDlg(${t.id})">`:`<div class="avatar" style="display:grid;place-items:center;font-size:36px;background:#0e2148" onclick="teacherDlg(${t.id})">${esc(t.name[0]||'?')}</div>`}
  <h3><a href="#" onclick="teacherDlg(${t.id});return false">${esc(t.name)}</a></h3>
- <p>${esc(t.designation||'')} · ${t.status==='active'?'কর্মরত':t.status==='retired'?'রিটায়ার্ড':'বাদ'}</p><p class="small">${esc(t.about||'')}</p>
+ <p style="color:#7aa7ff">${esc(t.designation||'')}</p><p><span class="badge ${t.status==='active'?'':'red'}">${t.status==='active'?'কর্মরত':t.status==='retired'?'রিটায়ার্ড':'বাদ'}</span></p>${t.qualification?`<p class="small">যোগ্যতা: ${esc(t.qualification)}</p>`:''}<p class="small">${esc(t.about||'')}</p>
  <button class="btn2" onclick="teacherDlg(${t.id})">বড় ছবি ও সব ডিটেইলস দেখো</button>
  ${isAdmin()?`<button class="btn2" onclick="editTeacher(${t.id})">বদলান</button>
  ${t.status==='active'?`<button class="btn2 danger" onclick="teacherRemove(${t.id})">ডিলিট / বাদ দাও</button>`:`<button class="btn2" onclick="act('teachers','restore',${t.id})">আবার কর্মরত করুন</button>`}`:''}</div>`;
@@ -205,6 +246,20 @@ function teacherDlg(id){const t=D.teachers.find(x=>x.id===id);
  <p>${esc(t.about||'')}</p>${subs.length?`<p>রুটিনে পড়ান: ${subs.map(esc).join(', ')}</p>`:''}
  ${t.phone?`<p><a class="btn" href="${tel(t.phone)}">কল করুন ${esc(t.phone)}</a></p>`:''}
  ${hist.length?`<h3>ইতিহাস</h3>${hist.map(h=>`<p class="small">${esc(h.date)} — ${esc(h.event)} ${esc(h.note||'')}</p>`).join('')}`:''}`;dlg.showModal();}
+function subjects(){return `<h2>বিষয়সমূহ</h2><div class="grid">${D.classes.map(c=>{const subs=D.subjects.filter(x=>x.classId===c.id);
+ return `<div class="card"><h3>${esc(c.name)}</h3><p class="small">মোট ${subs.length}টি বিষয়</p>${subs.map((x,i)=>`<p><span class="rollcirc">${i+1}</span> ${esc(x.name)}</p>`).join('')}</div>`;}).join('')}</div>`;}
+function attendance(){if(!isAdmin())return '<div class="card">শুধু অ্যাডমিনের জন্য।</div>';
+ return `<h2>হাজিরা</h2><div class="card" data-sec="students"><h3>শিক্ষার্থীদের হাজিরা (রোল কল)</h3>
+ <div class="row"><select style="flex:1" onchange="attClass=+this.value;render(true)">${classOpts(attClass||13)}</select>
+ <input type="date" value="${attDate}" style="flex:1" onchange="attDate=this.value;render(true)"></div>${studentAttForm()}</div>
+ <div class="card" data-sec="teachers"><h3>শিক্ষক হাজিরা ও ছুটি</h3>
+ <p class="small">ক্যামেরায় ছবি তুলে অ্যাডমিন নিশ্চিত করলে উপস্থিত ধরা হবে। এটি সত্যিকারের ফেস-ম্যাচিং নয়।</p>
+ ${D.teachers.filter(t=>t.status==='active').map(t=>{const[s,c,time]=teacherStatus(t);
+  return `<p><b>${esc(t.name)}</b> <span class="badge ${c}">${s}${time?' · '+esc(time):''}</span><br>
+  <button class="btn2" onclick="teacherPresent(${t.id})">📷 ছবি তুলে উপস্থিত</button>
+  <button class="btn2" onclick="teacherMark(${t.id},'present')">✓ উপস্থিত</button>
+  <button class="btn2" onclick="teacherMark(${t.id},'absent')">✗ অনুপস্থিত</button>
+  <button class="btn2" onclick="grantLeave(${t.id})">ছুটি দিন</button></p>`;}).join('')}</div>`;}
 function routine(){if(!routineClass)routineClass=D.classes[0]?.id;
  const dow=new Date(D.today+'T12:00:00').getDay();
  const hm=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka',hour12:false}).slice(0,5);
@@ -217,11 +272,11 @@ function routine(){if(!routineClass)routineClass=D.classes[0]?.id;
  ${rs.length?daysToShow.map(d=>{const list=rs.filter(r=>r.dayOfWeek===d).sort((a,b)=>(a.sortOrder||0)-(b.sortOrder||0)||a.startTime.localeCompare(b.startTime));
   if(!list.length)return routineMode==='today'?`<div class="card">আজ ${DAYS[d]} — এই ক্লাসের রুটিন এখনো যোগ হয়নি।</div>`:'';
   return `<div class="card" style="overflow-x:auto"><h3>${clsName(routineClass)} — ${DAYS[d]}</h3>
-  <table><tr><th>পিরিয়ড</th><th>সময়</th><th>বিষয়</th><th>শিক্ষক</th>${isAdmin()?'<th>সাজান / কাজ</th>':''}</tr>
+  <table><tr><th>ঘর</th><th>বিষয় ও শিক্ষক</th><th>সময়</th>${isAdmin()?'<th>সাজান / কাজ</th>':''}</tr>
   ${list.map((r,i)=>{const t=D.teachers.find(x=>x.id===r.teacherId);const now=d===dow&&hm>=r.startTime&&hm<=r.endTime;
-   return `<tr class="${r.isBreak?'breakrow':''} ${now?'nowrow':''}"><td>${i+1}${now?' ▶':''}</td><td>${esc(r.startTime)}–${esc(r.endTime)}</td>
-   <td>${r.isBreak?'☕ বিরতি':(t?`<a href="#" onclick="teacherDlg(${t.id});return false">${esc(r.subject)}</a>`:esc(r.subject))}</td>
-   <td>${t?`<a href="#" onclick="teacherDlg(${t.id});return false">${esc(t.name)}</a>`:''}</td>
+   return `<tr class="${r.isBreak?'breakrow':''} ${now?'nowrow':''}"><td><span class="rollcirc">${i+1}</span>${now?' <span class="badge blue">এখন চলছে</span>':''}</td>
+   <td>${r.isBreak?'☕ বিরতি':(t?`<a href="#" onclick="teacherDlg(${t.id});return false">${esc(r.subject)}</a>`:esc(r.subject))}${t?`<br><small class="small">${esc(t.name)}</small>`:''}</td>
+   <td>${esc(r.startTime)}–${esc(r.endTime)}</td>
    ${isAdmin()?`<td><button class="btn2" onclick="moveRoutine(${r.id},-1)">↑</button><button class="btn2" onclick="moveRoutine(${r.id},1)">↓</button>
    <button class="btn2" onclick="editRoutine(${r.id})">বদলান</button><button class="btn2 danger" onclick="act('routine','delete',${r.id})">মুছুন</button></td>`:''}</tr>`;}).join('')}</table></div>`;}).join('')
  :'<div class="card">রুটিন এখনো যোগ হয়নি। অ্যাডমিন প্যানেল থেকে যোগ করা যাবে।</div>'}`;}
@@ -229,13 +284,24 @@ function resultHtml(rs){if(!rs.length)return '<p>এখনো কোনো র�
  return rs.map(r=>`<div class="card"><h3>${esc(r.exam)} ${esc(r.year||'')}</h3>
  <p style="white-space:pre-line">${esc(r.details||'')}</p>
  <p>${r.total?`মোট: ${esc(r.total)} · `:''}${r.percentage?`শতকরা: ${esc(r.percentage)}% · `:''}${r.gpa?`GPA: ${esc(r.gpa)} · `:''}${r.grade?`গ্রেড: ${esc(r.grade)} · `:''}${r.merit?`মেধাক্রম: ${esc(r.merit)}`:''}</p></div>`).join('');}
-function results(){const list=D.results.filter(r=>showArchived&&isAdmin()?true:!r.archived);
- return `<h2>রেজাল্ট</h2>${isAdmin()?`<p><button class="btn2" onclick="showArchived=!showArchived;render(true)">${showArchived?'শুধু চালু':'আর্কাইভসহ সব'}</button></p>`:''}
+function results(){const exams=[...new Set(D.results.map(r=>r.exam))];
+ const list=D.results.filter(r=>(showArchived&&isAdmin()?true:!r.archived)&&(resExam==='all'||r.exam===resExam))
+ .filter(r=>{const st=D.students.find(x=>x.id===r.studentId);return (resClass==='all'||st?.classId==resClass)&&(!resRoll||String(st?.roll)===resRoll);});
+ return `<h2>রেজাল্ট</h2><div class="card"><div class="row">
+ <select style="flex:1" onchange="resExam=this.value;render(true)"><option value="all">সব পরীক্ষা</option>${exams.map(e=>`<option ${resExam===e?'selected':''}>${esc(e)}</option>`).join('')}</select>
+ <select style="flex:1" onchange="resClass=this.value;render(true)"><option value="all">সব ক্লাস</option>${classOpts(resClass==='all'?0:resClass)}</select>
+ <input style="flex:1" placeholder="রোল" value="${esc(resRoll)}" oninput="resRoll=this.value;clearTimeout(window._rr);window._rr=setTimeout(()=>render(true),400)"></div></div>${isAdmin()?`<p><button class="btn2" onclick="showArchived=!showArchived;render(true)">${showArchived?'শুধু চালু':'আর্কাইভসহ সব'}</button></p>`:''}
  ${list.length?list.map(r=>{const s=D.students.find(x=>x.id===r.studentId);
   return `<div class="card"><b>${esc(s?.name||'')}</b> — ${s?clsName(s.classId)+' '+grp(s.group)+' রোল '+s.roll:''} ${r.archived?'<span class="badge grey">আর্কাইভ</span>':''}
   ${resultHtml([r])}${isAdmin()?`<button class="btn2" onclick="editResult(${r.id})">বদলান</button>
   ${r.archived?`<button class="btn2" onclick="act('results','restore',${r.id})">ফেরত আনুন</button>`:`<button class="btn2 danger" onclick="act('results','archive',${r.id})">আর্কাইভ</button>`}`:''}</div>`;}).join('')
  :'<div class="card">এখনো কোনো রেজাল্ট যোগ হয়নি।</div>'}`;}
+function achieverGrid(limit){let list=D.achievers.filter(a=>!a.archived).sort((a,b)=>String(b.date||b.year).localeCompare(String(a.date||a.year)));if(limit)list=list.slice(0,limit);
+ return list.length?`<div class="grid">${list.map(a=>`<div class="card opt" ${a.studentId?`onclick="studentDlg(${a.studentId})"`:''}>
+ ${a.photoUrl?`<img class="tphoto" style="aspect-ratio:4/3;height:auto" src="${a.photoUrl}">`:''}
+ ${a.event?`<p><span class="badge blue">${esc(a.event)}</span></p>`:''}<h3>${esc(a.name)}</h3>
+ <p class="small">${esc(a.className||'')} ${a.roll?'রোল '+a.roll:''} · ${esc(a.year||a.date||'')}</p><p>${esc(a.description||'')}</p></div>`).join('')}</div>`
+ :'<div class="card">এখনো কৃতী শিক্ষার্থী যোগ হয়নি।</div>';}
 function achievers(){const years=[...new Set(D.achievers.map(a=>a.year).filter(Boolean))];
  let list=D.achievers.filter(a=>(showArchived&&isAdmin()?true:!a.archived)&&(achYear==='all'||String(a.year)===achYear)).sort((a,b)=>String(b.date||b.year).localeCompare(String(a.date||a.year)));
  return `<h2>কৃতী শিক্ষার্থী</h2><p class="small">শুধু GPA নয় — যেকোনো সাফল্যই এখানে চিরদিন থাকবে, কখনো মোছা হবে না।</p>
@@ -249,24 +315,25 @@ function achievers(){const years=[...new Set(D.achievers.map(a=>a.year).filter(B
  ${isAdmin()?`<p><button class="btn2" onclick="event.stopPropagation();editAchiever(${a.id})">বদলান</button>
  ${a.archived?`<button class="btn2" onclick="event.stopPropagation();act('achievers','restore',${a.id})">ফেরত আনুন</button>`:`<button class="btn2 danger" onclick="event.stopPropagation();act('achievers','archive',${a.id})">আর্কাইভ</button>`}</p>`:''}</div>`).join('')}</div>`
  :'<div class="card">এখনো কৃতী শিক্ষার্থী যোগ হয়নি।</div>'}`;}
-function admission(){return `<h2>ভর্তি</h2><img class="poster" src="img/poster.png" alt="ভর্তি পোস্টার">
+function admission(){return `<h2>ভর্তি</h2><div class="card" style="text-align:center;font-size:64px">📖</div>
  <div class="card" style="white-space:pre-line">${esc(D.settings.admissionInfo)}</div>
- <p><a class="btn" href="${tel(D.settings.phone)}">কল করুন ${esc(D.settings.phone)}</a></p>`;}
+ <p><a class="btn" href="${tel(D.settings.phone)}">কল করুন ${esc(D.settings.phone)}</a> <button class="btn2" onclick="go('contact')">যোগাযোগ</button></p>${contactCard()}`;}
 function commentList(limit){let list=D.comments.filter(c=>isAdmin()?true:!c.hidden).slice().reverse();if(limit)list=list.slice(0,limit);
  return list.map(c=>`<div class="card"><b>${esc(c.name)}</b> <small class="small">${esc(c.date)}</small> ${c.hidden?'<span class="badge red">লুকানো</span>':''}
  <p>${esc(c.text)}</p>${isAdmin()?`<button class="btn2" onclick="toggleComment(${c.id},${!c.hidden})">${c.hidden?'দেখান':'লুকান'}</button>`:''}</div>`).join('')||'<div class="card">এখনো কোনো মন্তব্য নেই।</div>';}
-function comments(){return `<h2>মন্তব্য</h2>${commentList(0)}
- <div class="card"><label>আপনার মন্তব্য<textarea id="ct" placeholder="মন্তব্য লিখুন"></textarea></label>
- <button class="btn" onclick="postComment()">মন্তব্য করুন</button><p id="cmsg2"></p></div>`;}
+function comments(){return `<h2>মন্তব্য</h2><div class=\"card\"><label>আপনার মন্তব্য<textarea id="ct" placeholder="মন্তব্য লিখুন"></textarea></label>
+ <button class="btn" onclick="postComment()">মন্তব্য করুন</button><p id="cmsg2"></p></div>${commentList(0)}`;}
 async function postComment(){try{await api('/api/comment','POST',{text:$('#ct').value});load(true);}catch(e){$('#cmsg2').textContent=e.message;}}
-function contactCard(){const s=D.settings;return `<div class="card">
- <p>📞 অফিস: <a href="${tel(s.phone)}">${esc(s.phone)}</a></p>
- <p>📞 প্রধান শিক্ষক: <a href="${tel(s.principalPhone||'01783-880698')}">${esc(s.principalPhone||'01783-880698')}</a></p>
- <p>📞 সহ প্রধান শিক্ষক: <a href="${tel(s.assistantPhone||'01763-158290')}">${esc(s.assistantPhone||'01763-158290')}</a></p>
- <p>✉️ ইমেইল: <a href="mailto:${esc(s.email)}">${esc(s.email)}</a></p>
- <p>📍 ঠিকানা: <a href="${esc(s.maps||'#')}" target="_blank" rel="noopener">${esc(s.address)}</a></p>
- <p><a href="${esc(s.facebook||'#')}" target="_blank" rel="noopener">Facebook পেজ</a></p>
- <p class="small">স্কুলের সময়: সকাল 9:00 থেকে দুপুর 1:30 (শুক্রবার বাদে সব দিন) · স্থাপিত: ${esc(s.established||'2000')} সাল</p></div>`;}
+function contactCard(){const s=D.settings;const hero=D.gallery.find(g=>g.isHero&&!g.archived);
+ return `<div class="grid">
+ <div class="card"><div style="font-size:30px">📍</div><h3>ঠিকানা</h3><p><a href="${esc(s.maps||'#')}" target="_blank" rel="noopener">${esc(s.address)}</a></p></div>
+ <div class="card"><div style="font-size:30px">📞</div><h3>ফোন</h3><p>অফিস: <a href="${tel(s.phone)}">${esc(s.phone)}</a><br>প্রধান শিক্ষক: <a href="${tel(s.principalPhone||'01783-880698')}">${esc(s.principalPhone||'01783-880698')}</a><br>সহ প্রধান শিক্ষক: <a href="${tel(s.assistantPhone||'01763-158290')}">${esc(s.assistantPhone||'01763-158290')}</a></p></div>
+ <div class="card"><div style="font-size:30px">✉️</div><h3>ইমেইল</h3><p><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></p></div>
+ <div class="card"><div style="font-size:30px">🕘</div><h3>স্কুলের সময়</h3><p>সকাল 9:00 থেকে দুপুর 1:30<br>শুক্রবার বাদে সব দিন<br>স্থাপিত: ${esc(s.established||'2000')} সাল</p></div></div>
+ <p><a class="btn" href="${tel(s.phone)}">কল করুন</a> <a class="btn2" href="mailto:${esc(s.email)}">ইমেইল করুন</a>
+ <a class="btn2" href="${esc(s.maps||'#')}" target="_blank" rel="noopener">মানচিত্র</a>
+ <a class="btn2" href="${esc(s.facebook||'#')}" target="_blank" rel="noopener">Facebook পেজ</a></p>
+ ${hero?`<img class="hero" src="${hero.photoUrl}" alt="">`:''}`;}
 function contact(){return `<h2>যোগাযোগ</h2>${contactCard()}`;}
 function account(){if(isAdmin())return `<div class="card" style="text-align:center"><img src="img/logo.png" style="width:84px;border-radius:50%">
  <h2>অ্যাডমিন</h2><p>অ্যাডমিন হিসেবে সব তথ্য যোগ, বদল ও বাদ দিতে পারবেন।</p>
@@ -275,7 +342,7 @@ function account(){if(isAdmin())return `<div class="card" style="text-align:cent
  const subs=D.subjects.filter(x=>x.classId===s.classId);
  const rs=D.results.filter(r=>r.studentId===s.id&&!r.archived);
  return `<div class="card" style="text-align:center">${s.photoUrl?`<img src="${s.photoUrl}" style="width:110px;height:110px;object-fit:cover;border-radius:50%">`:''}
- <h2>${esc(s.name)}</h2><p>${clsName(s.classId)} · ${grp(s.group)} · রোল ${s.roll}</p></div>
+ <h2>${esc(s.name)}</h2><p>${clsName(s.classId)} · ${grp(s.group)} · রোল ${s.roll}</p><p><span class="badge blue">${esc(D.me.name)}</span></p></div>
  <div class="card"><h3>আমার পরীক্ষার বিষয়সমূহ</h3><p>${clsName(s.classId)} · মোট ${subs.length}টি বিষয়</p>
  <ol>${subs.map(x=>`<li>${esc(x.name)}</li>`).join('')}</ol></div>
  <h3>আমার সব পরীক্ষার রেজাল্ট</h3>${resultHtml(rs)}
@@ -389,16 +456,18 @@ async function toggleComment(id,hidden){const c=D.comments.find(x=>x.id===id);aw
 function admin(){const s=D.settings;
  const archivedStudents=D.students.filter(x=>x.archived);
  const guardList=D.students.filter(x=>!x.archived&&(!guardSearch||x.name.includes(guardSearch))).slice(0,60);
- return `<h2>অ্যাডমিন প্যানেল</h2>
+ const secs=[['students','শিক্ষার্থী'],['teachers','শিক্ষক'],['results','রেজাল্ট'],['subjects','বিষয়'],['routine','রুটিন'],['achievers','কৃতী শিক্ষার্থী'],['gallery','স্কুলের ছবি'],['notices','নোটিশ বোর্ড'],['archive','আর্কাইভ'],['guardian','অভিভাবক লগইন'],['classes','ক্লাস'],['settings','স্কুলের তথ্য']];
+ return `<h2>অ্যাডমিন প্যানেল</h2><p>${secs.map(x=>`<button class="btn2 ${adminSec===x[0]?'on':''}" onclick="adminSec='${x[0]}';render(true)">${x[1]}</button>`).join(' ')}
+ <button class="btn2" onclick="go('attendance')">হাজিরা যাচাই</button></p>
  <div class="grid">
- <div class="card opt" onclick="editStudent()"><span class="num">+</span><h3>নতুন শিক্ষার্থী যোগ দাও</h3><p>নামই হবে অভিভাবকের প্রথম লগইন</p></div>
- <div class="card opt" onclick="editTeacher()"><span class="num">+</span><h3>নতুন শিক্ষক</h3></div>
- <div class="card opt" onclick="editNotice()"><span class="num">+</span><h3>নতুন নোটিশ</h3></div>
- <div class="card opt" onclick="editGallery()"><span class="num">+</span><h3>নতুন ছবি</h3></div>
- <div class="card opt" onclick="editResult()"><span class="num">+</span><h3>নতুন রেজাল্ট</h3></div>
- <div class="card opt" onclick="editAchiever()"><span class="num">+</span><h3>কৃতী শিক্ষার্থী</h3></div>
- <div class="card opt" onclick="editRoutine()"><span class="num">+</span><h3>রুটিন পিরিয়ড</h3></div>
- <div class="card opt" onclick="editRoutine(null,{isBreak:true,subject:'বিরতি'})"><span class="num">+</span><h3>এখানে বিরতি</h3><p>রুটিনে বিরতি বসান</p></div>
+ <div class="card opt" data-sec="students" onclick="editStudent()"><span class="num">+</span><h3>নতুন শিক্ষার্থী যোগ দাও</h3><p>নামই হবে অভিভাবকের প্রথম লগইন</p></div>
+ <div class="card opt" data-sec="teachers" onclick="editTeacher()"><span class="num">+</span><h3>নতুন শিক্ষক</h3></div>
+ <div class="card opt" data-sec="notices" onclick="editNotice()"><span class="num">+</span><h3>নতুন নোটিশ</h3></div>
+ <div class="card opt" data-sec="gallery" onclick="editGallery()"><span class="num">+</span><h3>নতুন ছবি</h3></div>
+ <div class="card opt" data-sec="results" onclick="editResult()"><span class="num">+</span><h3>নতুন রেজাল্ট</h3></div>
+ <div class="card opt" data-sec="achievers" onclick="editAchiever()"><span class="num">+</span><h3>কৃতী শিক্ষার্থী</h3></div>
+ <div class="card opt" data-sec="routine" onclick="editRoutine()"><span class="num">+</span><h3>রুটিন পিরিয়ড</h3></div>
+ <div class="card opt" data-sec="routine" onclick="editRoutine(null,{isBreak:true,subject:'বিরতি'})"><span class="num">+</span><h3>এখানে বিরতি</h3><p>রুটিনে বিরতি বসান</p></div>
  </div>
  <div class="card"><h3>শিক্ষার্থীদের হাজিরা (রোল কল)</h3>
  <div class="row"><select id="att_class" style="flex:1" onchange="attClass=+this.value;render(true)">${classOpts(attClass||13)}</select>
@@ -415,7 +484,7 @@ function admin(){const s=D.settings;
  ${D.teacherLeave.filter(l=>!l.archived).map(l=>{const t=D.teachers.find(x=>x.id===l.teacherId);
   return `<p class="small">ছুটি: ${esc(t?.name||'')} ${esc(l.from)} থেকে ${esc(l.to)} ${esc(l.note||'')}
   <button class="btn2 danger" onclick="act('teacherLeave','delete',${l.id})">ছুটি বাতিল</button></p>`;}).join('')}</div>
- <div class="card"><h3>অভিভাবক লগইন (নাম ও পাসওয়ার্ড দেখা / বদল / রিসেট)</h3>
+ <div class="card" data-sec="guardian"><h3>অভিভাবক লগইন (নাম ও পাসওয়ার্ড দেখা / বদল / রিসেট)</h3>
  <p class="small">যারা পাসওয়ার্ড বদলায়নি, তাদের ব্যবহারকারীর নাম ও পাসওয়ার্ড = শিক্ষার্থীর নাম। ভুলে গেলে এখান থেকে দেখে বলে দিতে বা নতুন পাসওয়ার্ড বসাতে পারবেন।</p>
  <input id="guard_q" placeholder="শিক্ষার্থীর নাম খুঁজুন" value="${esc(guardSearch)}" oninput="guardSearch=this.value;clearTimeout(window._gq);window._gq=setTimeout(()=>{render(true);const q=document.getElementById('guard_q');q.focus();q.setSelectionRange(q.value.length,q.value.length);},400)">
  ${guardList.map(st=>{const g=D.guardianLogins.find(x=>x.studentId===st.id);
@@ -424,10 +493,10 @@ function admin(){const s=D.settings;
   <button class="btn2" onclick="document.getElementById('gp_${st.id}').textContent=${JSON.stringify('')};this.outerHTML='';document.getElementById('gp_${st.id}').textContent=guardPass(${st.id})">পাসওয়ার্ড দেখুন</button>
   <button class="btn2" onclick="editGuardian(${st.id})">নাম / পাসওয়ার্ড বদলান</button>
   ${g?`<button class="btn2" onclick="guardianReset(${st.id})">নামের লগইনে ফিরিয়ে দিন</button>`:''}</p>`;}).join('')||'<p>পাওয়া যায়নি।</p>'}</div>
- <div class="card"><h3>ক্লাসসমূহ বদলান</h3>
+ <div class="card" data-sec="classes"><h3>ক্লাসসমূহ বদলান</h3>
  ${D.classes.map(c=>`<p>${esc(c.name)} <button class="btn2" onclick="editClass(${c.id})">নাম বদলান</button></p>`).join('')}
  <div class="row"><input id="newClass" placeholder="নতুন ক্লাসের নাম" style="flex:1"><button class="btn" onclick="addClass()">ক্লাস যোগ করুন</button></div></div>
- <div class="card"><h3>স্কুলের তথ্য ও সেটিংস</h3>
+ <div class="card" data-sec="settings"><h3>স্কুলের তথ্য ও সেটিংস</h3>
  <label>স্কুলের নাম<input id="set_name" value="${esc(s.schoolName||'')}"></label>
  <label>মোটো<input id="set_motto" value="${esc(s.motto||'')}"></label>
  <label>ঠিকানা<input id="set_address" value="${esc(s.address||'')}"></label>
@@ -443,10 +512,12 @@ function admin(){const s=D.settings;
  <label>সম্পর্কে (About)<textarea id="set_about" rows="3">${esc(s.about||'')}</textarea></label>
  <label>ভর্তির তথ্য<textarea id="set_adm" rows="7">${esc(s.admissionInfo||'')}</textarea></label>
  <button class="btn" onclick="saveSettings()">সেটিংস সেভ করুন</button><p id="setmsg"></p></div>
- ${archivedStudents.length?`<div class="card"><h3>আর্কাইভ করা শিক্ষার্থী (ইতিহাস)</h3>
+ <div class="card" data-sec="subjects"><h3>বিষয়সমূহ</h3>${D.classes.map(c=>`<p><b>${esc(c.name)}</b>: ${D.subjects.filter(x=>x.classId===c.id).map(x=>`<span class="badge blue">${esc(x.name)}</span>`).join(' ')}</p>`).join('')}
+ <p class="small">বিষয় যোগ/বদল: ক্লাসসমূহ পেজে ক্লাস খুলে।</p></div>
+ ${archivedStudents.length?`<div class="card" data-sec="archive"><h3>আর্কাইভ করা শিক্ষার্থী (ইতিহাস)</h3>
  ${archivedStudents.map(st=>`<p>${esc(st.name)} (${clsName(st.classId)} রোল ${st.roll})
  <button class="btn2" onclick="act('students','restore',${st.id})">ফেরত আনুন</button></p>`).join('')}</div>`:''}
- <div class="card"><h3>মন্তব্য ব্যবস্থাপনা</h3>${commentList(0)}</div>`;}
+ <div class="card" data-sec="archive"><h3>মন্তব্য ব্যবস্থাপনা</h3>${commentList(0)}</div>`;}
 function guardPass(id){const st=D.students.find(x=>x.id===id);const g=D.guardianLogins.find(x=>x.studentId===id);return g?g.password:st.name;}
 function editGuardian(id){const st=D.students.find(x=>x.id===id);const g=D.guardianLogins.find(x=>x.studentId===id);
  formDlg('অভিভাবক লগইন — '+esc(st.name),`
@@ -497,6 +568,7 @@ async function saveSettings(){try{await api('/api/admin/settings','POST',{
  established:$('#set_est').value,facebook:$('#set_fb').value,maps:$('#set_maps').value,
  schoolStart:$('#set_start').value,schoolEnd:$('#set_end').value,about:$('#set_about').value,admissionInfo:$('#set_adm').value});
  $('#setmsg').innerHTML='<span class="ok">সেভ হয়েছে।</span>';setTimeout(()=>load(true),600);}catch(e){$('#setmsg').textContent=e.message;}}
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%';});
 load();
 </script>
 </body></html>
