@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:'Noto Sans Bengali',system-ui,sans-serif;background:#070d1f;color:#eef2ff}
 a{color:#7db4ff}header{position:sticky;top:0;background:#0a1230f2;backdrop-filter:blur(8px);z-index:9;padding:10px 16px;border-bottom:1px solid #223}
-.brand{display:flex;gap:12px;align-items:center}.brand img{width:52px;height:52px;border-radius:50%;background:#fff}
+.brand{display:flex;gap:12px;align-items:center}.brand img{width:52px;height:52px;border-radius:50%}
 .brand h1{font-size:22px;margin:0}.brand p{margin:0;color:#9fb4e8;font-size:13px}
 nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}nav button{background:#13204d;color:#dbe7ff;border:1px solid #2a3f7d;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit}
 nav button.on{background:#2563eb;color:#fff}main{max-width:1100px;margin:auto;padding:18px}
@@ -34,7 +34,7 @@ const grp=g=>g==='science'?'বিজ্ঞান বিভাগ':g==='humaniti
 async function api(p,m='GET',b){const r=await fetch(p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+(localStorage.tok||'')},body:b?JSON.stringify(b):undefined});const j=await r.json();if(!r.ok)throw new Error(j.error||'সমস্যা হয়েছে');return j;}
 async function load(){try{D=await api('/api/site');render();}catch{loginPage();}}
 function loginPage(msg=''){$('#app').innerHTML=`<main style="max-width:520px;text-align:center">
-<img class="poster" src="img/poster.png" alt=""><div class="card"><img src="img/logo.png" style="width:84px;border-radius:50%;background:#fff">
+<img class="poster" src="img/poster.png" alt=""><div class="card"><img src="img/logo.png" style="width:84px;border-radius:50%">
 <p>লগইন</p><h1>অ্যাকাউন্টে প্রবেশ করুন</h1><p>লগইন ছাড়া ওয়েবসাইটের কিছুই দেখা যাবে না। অভিভাবকদের জন্য প্রথমে শিক্ষার্থীর নামই ব্যবহারকারীর নাম ও পাসওয়ার্ড।</p>
 ${msg?`<p class="err">${esc(msg)}</p>`:''}
 <label style="text-align:left;display:block">ব্যবহারকারীর নাম<input id="u"></label>
