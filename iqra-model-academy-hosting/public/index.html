@@ -35,6 +35,25 @@ footer{background:#03130c;border-top:1px solid #14532d;padding:34px 18px 22px;ma
 section{scroll-margin-top:150px}.sec-h{cursor:pointer}.breakrow{background:#3a2c05}.nowrow{background:#123a6e;outline:1px solid #3b82f6}
 .small{font-size:13px;color:#a9bde9}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 @media(max-width:640px){.who{display:none}main{padding:12px 10px 30px}.tphoto{height:170px}}
+
+body{background:#040816;color:#eef2ff}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(3,7,24,.72),rgba(3,10,32,.88) 45%,rgba(2,12,10,.94)),url('img/gallery/hero.png') center/cover no-repeat fixed;filter:saturate(1.05)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 82% -10%,rgba(37,99,235,.34),transparent 62%),radial-gradient(760px 460px at -5% 32%,rgba(16,185,129,.20),transparent 60%),radial-gradient(680px 420px at 50% 115%,rgba(14,116,233,.18),transparent 62%)}
+header{background:rgba(5,11,34,.82);border-bottom:1px solid rgba(96,165,250,.28);box-shadow:0 12px 38px rgba(0,0,0,.38)}
+.card{background:linear-gradient(155deg,rgba(17,32,82,.82),rgba(7,17,48,.78));border:1px solid rgba(96,165,250,.30);backdrop-filter:blur(12px);box-shadow:0 18px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07)}
+.opt,nav button,.btn,.btn2,.fab a{position:relative;overflow:hidden;isolation:isolate;transition:transform .22s ease,border-color .22s ease,box-shadow .28s ease,background .22s ease}
+.opt::before,nav button::before,.btn::before,.btn2::before{content:"";position:absolute;inset:-45% -70%;z-index:-1;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.38) 48%,rgba(125,211,252,.55) 52%,transparent 63%);transform:translateX(-75%) rotate(4deg);opacity:0;pointer-events:none}
+.opt:hover,nav button:hover,.btn:hover,.btn2:hover{transform:translateY(-2px);border-color:#60a5fa;box-shadow:0 0 0 1px rgba(96,165,250,.45),0 0 26px rgba(59,130,246,.55),0 18px 42px rgba(0,0,0,.45)}
+.opt:hover::before,nav button:hover::before,.btn:hover::before,.btn2:hover::before{animation:lightSweep .72s ease-out}
+.opt:active,nav button:active,.btn:active,.btn2:active{transform:translateY(0) scale(.985);box-shadow:0 0 0 2px rgba(147,197,253,.75),0 0 38px rgba(59,130,246,.85),0 0 72px rgba(16,185,129,.35)}
+.opt:active::before,nav button:active::before,.btn:active::before,.btn2:active::before{animation:lightSweep .5s ease-out}
+@keyframes lightSweep{0%{transform:translateX(-78%) rotate(4deg);opacity:0}18%{opacity:1}100%{transform:translateX(78%) rotate(4deg);opacity:0}}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(125,211,252,.62) 28%,rgba(59,130,246,.28) 52%,transparent 72%);transform:translate(-50%,-50%) scale(0);animation:rippleGlow .72s ease-out forwards;z-index:2}
+@keyframes rippleGlow{0%{transform:translate(-50%,-50%) scale(0);opacity:.95}70%{opacity:.55}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+nav button.on,.btn,.btn2.on{box-shadow:0 0 22px rgba(37,99,235,.62),inset 0 1px 0 rgba(255,255,255,.28)}
+.brand img,.poster{filter:drop-shadow(0 0 18px rgba(96,165,250,.38)) drop-shadow(0 18px 34px rgba(0,0,0,.55))}
+footer{background:linear-gradient(180deg,rgba(2,20,13,.88),rgba(1,10,7,.96));backdrop-filter:blur(10px)}
+@media(max-width:640px){body::before{background-attachment:scroll}}
 </style></head><body>
 <div id="app"></div>
 <dialog id="dlg"><div id="dlgBody"></div><p><button class="btn2" onclick="dlg.close()">বন্ধ করুন</button></p></dialog>
@@ -72,7 +91,9 @@ ${msg?`<p class="err">${esc(msg)}</p>`:''}
 <p class="small">অভিভাবক শুধু দেখতে ও মন্তব্য করতে পারবেন, কিছু বদলাতে পারবেন না। তথ্য যোগ, বদল বা বাদ দেওয়ার ক্ষমতা শুধু অ্যাডমিনের। পাসওয়ার্ড ভুলে গেলে অ্যাডমিনের সাথে যোগাযোগ করুন।</p>
 </div></div></main>${foot()}`;window.scrollTo(0,0);}
 function togglePass(){const p=$('#p');p.type=p.type==='password'?'text':'password';}
-async function doLogin(){try{const r=await api('/api/login','POST',{username:$('#u').value,password:$('#p').value});localStorage.tok=r.token;tab='home';load();}catch(e){loginPage(e.message);}}
+async function doLogin(){try{const r=await api('/api/login','POST',{username:$('#u').value,password:$('#p').value});localStorage.tok=r.token;tab='home';
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('.opt,nav button,.btn,.btn2,.fab a');if(!el)return;const r=el.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');sp.className='ripple';sp.style.width=sp.style.height=d+'px';sp.style.left=(e.clientX-r.left)+'px';sp.style.top=(e.clientY-r.top)+'px';el.appendChild(sp);setTimeout(()=>sp.remove(),760);});
+load();}catch(e){loginPage(e.message);}}
 function logout(){localStorage.removeItem('tok');D=null;loginPage();}
 const TABS=[['home','হোম'],['notice','নোটিশ'],['gallery','স্কুলের ছবি'],['classes','ক্লাসসমূহ'],['teachers','শিক্ষক'],['routine','রুটিন'],['results','রেজাল্ট'],['achievers','কৃতী শিক্ষার্থী'],['admission','ভর্তি'],['comments','মন্তব্য'],['contact','যোগাযোগ'],['account','আমার অ্যাকাউন্ট']];
 function render(keep){const y=keep?window.scrollY:0;
